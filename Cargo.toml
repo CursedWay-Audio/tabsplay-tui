@@ -1,0 +1,24 @@
+[package]
+name = "tabsplay-tui"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A fast terminal viewer and player for .gp files, built on tabslib."
+license = "MIT"
+repository = "https://github.com/CursedWay-Audio/tabsplay-tui"
+publish = false
+
+[dependencies]
+tabslib = { package = "guitar-tabs", git = "https://github.com/CursedWay-Audio/guitar-tabs-rs", rev = "3b7c90e", default-features = false, features = ["gp", "ascii", "wav"] }
+ratatui = "0.29"
+crossterm = "0.28"
+rodio = { version = "0.19", default-features = false }
+clap = { version = "4", features = ["derive"] }
+directories = "5"
+thiserror = "1"
+
+# Synthesis is dependency code, and an unoptimized rustysynth renders a song
+# about six times slower than an optimized one, which a debug build feels as
+# a slower first note. Our own crate keeps its debug build.
+[profile.dev.package."*"]
+opt-level = 3
