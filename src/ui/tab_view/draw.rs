@@ -225,7 +225,7 @@ fn draw_staff(
         opening,
         y,
         "|",
-        rule_style(columns.first().is_some_and(&is_cursor)),
+        rule_style(columns.first().is_some_and(is_cursor)),
     );
 
     for (index, column) in columns.iter().enumerate() {
@@ -235,7 +235,7 @@ fn draw_staff(
         // A bar line belongs to both bars it separates, so it is highlighted
         // when either of them is the cursor bar.
         let touches_cursor =
-            is_cursor(column) || columns.get(index.saturating_add(1)).is_some_and(&is_cursor);
+            is_cursor(column) || columns.get(index.saturating_add(1)).is_some_and(is_cursor);
         let dashes = "-".repeat(bar.width);
         put(buffer, area, column.x, y, &dashes, style::staff_style());
         for beat in &bar.beats {
