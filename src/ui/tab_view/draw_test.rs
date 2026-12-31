@@ -144,6 +144,17 @@ fn the_cursor_bar_is_marked_and_the_others_are_not() {
 }
 
 #[test]
+fn the_gutter_rule_is_highlighted_when_the_first_bar_holds_the_cursor() {
+    let doc = fixtures::repeated_frets();
+    let layout = layout_of(&doc, 0);
+    let buffer = paint(&layout, &context(&layout, Some(0)), 200, 20);
+    let y = staff_top(&layout, 200, 20);
+    let gutter = u16::try_from(layout.label_width()).expect("labels fit u16");
+
+    assert_eq!(buffer[(gutter, y)].style().fg, Some(theme::WARN));
+}
+
+#[test]
 fn the_sounding_beat_is_lit_and_the_playhead_sits_inside_it() {
     let doc = fixtures::repeated_frets();
     let layout = layout_of(&doc, 0);
